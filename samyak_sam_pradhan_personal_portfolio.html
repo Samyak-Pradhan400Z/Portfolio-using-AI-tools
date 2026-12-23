@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samyak "Sam" Pradhan | CS Student & Aspiring Data Analyst</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#070709',
+                            900: '#0d0d12',
+                            800: '#14141c',
+                            700: '#1e1e2a',
+                        },
+                        accent: {
+                            violet: '#8b5cf6',
+                            purple: '#a855f7',
+                            glow: '#c084fc',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom base styles & CSS variables for dynamic accent glow toggle */
+        :root {
+            --glow-primary: rgba(139, 92, 246, 0.22);
+            --glow-secondary: rgba(168, 85, 247, 0.14);
+            --accent-solid: #8b5cf6;
+            --accent-bright: #a855f7;
+            --accent-border: rgba(139, 92, 246, 0.35);
+        }
+
+        body.glow-intense {
+            --glow-primary: rgba(168, 85, 247, 0.38);
+            --glow-secondary: rgba(192, 132, 252, 0.25);
+            --accent-border: rgba(168, 85, 247, 0.65);
+        }
+
+        body {
+            background-color: #070709;
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background grid */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism cards */
+        .glass {
+            background: rgba(20, 20, 28, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass:hover {
+            border-color: var(--accent-border);
+            box-shadow: 0 10px 30px -10px var(--glow-primary);
+            transform: translateY(-4px);
+        }
+
+        .glass-static {
+            background: rgba(20, 20, 28, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Accent glow orbs */
+        .orb-1 {
+            background: radial-gradient(circle, var(--glow-primary) 0%, transparent 70%);
+            transition: background 0.5s ease;
+        }
+        .orb-2 {
+            background: radial-gradient(circle, var(--glow-secondary) 0%, transparent 70%);
+            transition: background 0.5s ease;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #c084fc 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27273a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+
+        /* Tab active indicator */
+        .skill-tab.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(168, 85, 247, 0.15));
+            border-color: #8b5cf6;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Modal animation */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-violet-500/30 selection:text-violet-200">
+
+    <!-- Ambient Background Glow Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="orb-1 absolute -top-40 -left-40 w-[35rem] h-[35rem] rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="orb-2 absolute top-1/3 -right-40 w-[40rem] h-[40rem] rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="orb-1 absolute bottom-0 left-1/3 w-[30rem] h-[30rem] rounded-full blur-3xl opacity-50"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-violet-500/25 group-hover:scale-105 transition-transform">
+                        S
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-white">
+                        Sam<span class="text-violet-400">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors">About</a>
+                    <a href="#skills" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors">Skills</a>
+                    <a href="#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors">Projects</a>
+                    <a href="#beyond" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors">Beyond Code</a>
+                    <a href="#contact" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Controls: Accent Glow Toggle & Mobile Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="glowToggle" title="Toggle Accent Glow Intensity" class="flex items-center gap-2 px-3 py-1.5 rounded-full glass-static text-xs font-medium text-zinc-300 hover:text-white hover:border-violet-500/50 transition-all cursor-pointer">
+                        <span id="glowDot" class="w-2 h-2 rounded-full bg-violet-500 shadow-[0_0_8px_#8b5cf6]"></span>
+                        <span class="hidden sm:inline" id="glowLabel">Subtle Glow</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors">
+                        <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="md:hidden hidden glass-static border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-violet-500/15 hover:text-white transition-colors">About & Education</a>
+            <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-violet-500/15 hover:text-white transition-colors">Skills & Certifications</a>
+            <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-violet-500/15 hover:text-white transition-colors">Featured Projects</a>
+            <a href="#beyond" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-violet-500/15 hover:text-white transition-colors">Beyond Code</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-200 hover:bg-violet-500/15 hover:text-white transition-colors">Get in Touch</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center pt-24 pb-16">
+            <div class="max-w-3xl">
+                <!-- Availability Badge -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-static text-xs font-medium text-violet-300 mb-6 border border-violet-500/25">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
+                    </span>
+                    Open to Post-3rd Year Data Analyst & BI Internships
+                </div>
+
+                <!-- Main Name -->
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight mb-4">
+                    Hi, I'm <span class="text-gradient">Samyak "Sam" Pradhan</span>
+                </h1>
+
+                <!-- Subtitle / Tagline -->
+                <p class="font-mono text-sm sm:text-base text-violet-300/90 font-medium mb-6 leading-relaxed">
+                    3rd-Year BSc Computer Science Student &nbsp;|&nbsp; Aspiring Data Analyst, BI & AI/DS Specialist &nbsp;|&nbsp; Pune, India
+                </p>
+
+                <!-- Brief Bio -->
+                <p class="text-base sm:text-lg text-zinc-400 leading-relaxed mb-9 max-w-2xl">
+                    I bridge clean software development, cloud deployment, and data-driven analytics. Driven to pursue an <span class="text-zinc-200 font-medium">MSc in AI & Data Science</span> and build impactful solutions in automotive and enterprise technology—targeting leaders like <span class="text-violet-300 font-medium">VW, KPIT, and Mercedes-Benz</span>.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold text-sm shadow-lg shadow-violet-600/30 hover:shadow-violet-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        View Projects
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl glass-static text-zinc-200 font-semibold text-sm hover:text-white hover:border-violet-500/50 hover:bg-white/5 transition-all">
+                        Get in Touch
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll Cue -->
+            <div class="mt-16 hidden sm:flex items-center gap-3 text-xs font-mono text-zinc-500">
+                <div class="w-8 h-[1px] bg-zinc-700"></div>
+                <span>SCROLL TO EXPLORE</span>
+            </div>
+        </section>
+
+        <!-- 2. About & Education Section -->
+        <section id="about" class="py-20 sm:py-28 reveal">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest text-violet-400">01. Background</span>
+                <div class="h-[1px] flex-1 max-w-[100px] bg-violet-500/30"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">About & Education</h2>
+
+            <!-- Quick Highlight Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+                <div class="glass rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400 mb-4">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">Location</p>
+                    <p class="text-lg font-semibold text-white">Pune, India</p>
+                    <p class="text-sm text-zinc-400 mt-1">Maharashtra Tech & Auto Hub</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400 mb-4">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">Core Focus</p>
+                    <p class="text-lg font-semibold text-white">Data Analytics, BI & AI/DS</p>
+                    <p class="text-sm text-zinc-400 mt-1">Insights, Automation & Cloud</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400 mb-4">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">Seeking</p>
+                    <p class="text-lg font-semibold text-white">Data Analyst / BI Internship</p>
+                    <p class="text-sm text-zinc-400 mt-1">Post-3rd Year Opportunity</p>
+                </div>
+            </div>
+
+            <!-- Education Timeline Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 px-4 py-1.5 bg-violet-500/20 border-b border-l border-violet-500/30 rounded-bl-xl text-xs font-mono font-medium text-violet-300">
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600/30 to-purple-700/20 border border-violet-500/30 flex items-center justify-center text-violet-300 shrink-0 mt-1">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono text-violet-400 uppercase tracking-wider">Current Education</span>
+                            <h3 class="text-xl font-bold text-white mt-1">BSc Computer Science</h3>
+                            <p class="text-zinc-300 font-medium mt-0.5">Indira College of Commerce and Science (ICCS), Pune</p>
+                            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                                Currently in my <span class="text-zinc-200 font-medium">3rd Year, 6th Semester</span>. Consistently maintaining a strong academic record in the class while actively building hands-on skills in analytics, enterprise ERP basics, and cloud hosting.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600/30 to-indigo-700/20 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0 mt-1">
+                            <i data-lucide="compass" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono text-purple-400 uppercase tracking-wider">Planned Next Step</span>
+                            <h3 class="text-xl font-bold text-white mt-1">MSc in Artificial Intelligence & Data Science</h3>
+                            <p class="text-zinc-300 font-medium mt-0.5">Postgraduate Specialization Goal</p>
+                            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                                Planning to deepen my theoretical and applied expertise in machine learning, statistical modeling, and scalable BI architectures to contribute to next-generation automotive and enterprise technology ecosystems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Technical Skills & Certifications -->
+        <section id="skills" class="py-20 sm:py-28 reveal">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest text-violet-400">02. Capabilities</span>
+                <div class="h-[1px] flex-1 max-w-[100px] bg-violet-500/30"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Technical Skills & Certifications</h2>
+            <p class="text-zinc-400 mb-8 max-w-2xl">Explore my core technical toolkit across programming, business intelligence, enterprise ERP, and cloud infrastructure.</p>
+
+            <!-- Interactive Category Tabs -->
+            <div class="flex flex-wrap gap-2.5 mb-8" role="tablist">
+                <button class="skill-tab active px-4 py-2.5 rounded-xl glass-static text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer" data-tab="all">
+                    All Categories
+                </button>
+                <button class="skill-tab px-4 py-2.5 rounded-xl glass-static text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer" data-tab="prog">
+                    Programming & Web
+                </button>
+                <button class="skill-tab px-4 py-2.5 rounded-xl glass-static text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer" data-tab="analytics">
+                    Analytics & BI
+                </button>
+                <button class="skill-tab px-4 py-2.5 rounded-xl glass-static text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer" data-tab="cloud">
+                    Enterprise & Cloud
+                </button>
+                <button class="skill-tab px-4 py-2.5 rounded-xl glass-static text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer" data-tab="certs">
+                    Courses & Training
+                </button>
+            </div>
+
+            <!-- Skills Grid -->
+            <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Programming & Web -->
+                <div class="skill-card glass rounded-2xl p-6 sm:p-7" data-category="prog">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="p-2.5 rounded-lg bg-violet-500/15 text-violet-400">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Programming & Web</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200 font-medium">Python</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-sm text-violet-200">Pandas</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-sm text-violet-200">NumPy</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-sm text-violet-200">Matplotlib</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200 font-medium">SQL</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">C</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Java</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">PHP</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">HTML</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Analytics & BI -->
+                <div class="skill-card glass rounded-2xl p-6 sm:p-7" data-category="analytics">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="p-2.5 rounded-lg bg-purple-500/15 text-purple-400">
+                            <i data-lucide="line-chart" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Analytics & BI</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Microsoft Excel</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">XLOOKUP / VLOOKUP</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Pivot Tables</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-sm text-purple-200">VBA Macro Automation</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Power BI</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Power Query</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-sm text-purple-200">DAX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Enterprise & Cloud -->
+                <div class="skill-card glass rounded-2xl p-6 sm:p-7" data-category="cloud">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="p-2.5 rounded-lg bg-indigo-500/15 text-indigo-400">
+                            <i data-lucide="cloud" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Enterprise & Cloud</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">SAP ABAP</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Core Basics</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Smart Forms</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Interfaces</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Packages</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">Amazon Web Services (AWS)</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-sm text-indigo-200">AWS EC2</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Ubuntu Linux</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-zinc-200">Apache2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Completed Courses & Certifications -->
+                <div class="skill-card glass rounded-2xl p-6 sm:p-7" data-category="certs">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="p-2.5 rounded-lg bg-fuchsia-500/15 text-fuchsia-400">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Completed Courses</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-violet-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-sm font-semibold text-white">32.5-Hour Excel & Power BI Course</p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Culminated in a comprehensive 7-page analytical summary report using Power Query, DAX, and VBA.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-violet-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-sm font-semibold text-white">10-Day SAP ABAP Training & Exam</p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Intensive hands-on exposure to ABAP core fundamentals, Smart Forms, interfaces, and package management.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Featured Projects -->
+        <section id="projects" class="py-20 sm:py-28 reveal">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest text-violet-400">03. Portfolio</span>
+                <div class="h-[1px] flex-1 max-w-[100px] bg-violet-500/30"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Featured Projects</h2>
+            <p class="text-zinc-400 mb-10 max-w-2xl">Click on any project card to view detailed highlights, technologies used, and key takeaways.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <article class="glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group" onclick="openProjectModal('moto')">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400">
+                                <i data-lucide="gauge" class="w-5 h-5"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                                Prototype
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-violet-300 transition-colors mb-2">
+                            Motorcycle Specification & Fuel Calculator Web App
+                        </h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Prototype web application built for GitHub portfolio featuring dark/light mode theming, specification comparisons, and fuel cost estimation.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">HTML/CSS</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">JS</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">Theming</span>
+                        </div>
+                        <span class="text-xs font-semibold text-violet-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group" onclick="openProjectModal('aws')">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-purple-400">
+                                <i data-lucide="server" class="w-5 h-5"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                                Cloud Deployed
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-violet-300 transition-colors mb-2">
+                            AWS EC2 Static Web Hosting
+                        </h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Deployed a custom HTML webpage on an AWS EC2 Ubuntu instance configured with Apache2, gaining hands-on experience in cloud provisioning and Linux servers.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">AWS EC2</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">Ubuntu</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">Apache2</span>
+                        </div>
+                        <span class="text-xs font-semibold text-violet-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group" onclick="openProjectModal('bi')">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-violet-500/10 text-violet-300 border border-violet-500/20">
+                                Completed
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-violet-300 transition-colors mb-2">
+                            Excel & Power BI Analytics Report
+                        </h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            A detailed 7-page analytical summary report built using Power Query, DAX measures, interactive Pivot Tables, and VBA macro automation.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">Power BI</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">DAX</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">VBA</span>
+                        </div>
+                        <span class="text-xs font-semibold text-violet-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group" onclick="openProjectModal('ebook')">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/25 flex items-center justify-center text-fuchsia-400">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                                In Progress
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-violet-300 transition-colors mb-2">
+                            "Money Guides So You Don't Dry Out Your Wallet"
+                        </h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Authoring and designing a practical 40-page personal finance eBook tailored specifically for Indian college students and early-career freshers.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">Writing</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">Finance</span>
+                            <span class="text-xs font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded">eBook Design</span>
+                        </div>
+                        <span class="text-xs font-semibold text-violet-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. Beyond Code (Interests) -->
+        <section id="beyond" class="py-20 sm:py-28 reveal">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest text-violet-400">04. Lifestyle</span>
+                <div class="h-[1px] flex-1 max-w-[100px] bg-violet-500/30"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">Beyond Code</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="glass rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center mb-4">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Riding & Motovlogging</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Passionate about motorcycle riding on my <span class="text-zinc-200 font-medium">Bajaj Pulsar NS400Z</span> and editing immersive 4K POV motovlogs in Filmora.
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4">
+                        <i data-lucide="dumbbell" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Fitness & Discipline</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Staying sharp and consistent through structured running intervals and progressive strength training routines.
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-4">
+                        <i data-lucide="car-front" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Automotive Tech</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Enthusiastic about connected mobility, engineering, and software-defined vehicles—inspiring my goal to work with VW, KPIT, or Mercedes-Benz.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact" class="py-20 sm:py-28 reveal">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest text-violet-400">05. Connect</span>
+                <div class="h-[1px] flex-1 max-w-[100px] bg-violet-500/30"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left Copy & Social Links -->
+                <div class="lg:col-span-5">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Let's Connect</h2>
+                    <p class="text-zinc-400 leading-relaxed mb-8">
+                        I'm actively looking for post-3rd year Data Analyst, Business Intelligence, or Cloud/Tech internships. Whether you have an opportunity, a project idea, or just want to talk data & motorcycles—drop a message!
+                    </p>
+
+                    <div class="space-y-3">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl glass text-zinc-300 hover:text-white group">
+                            <i data-lucide="github" class="w-5 h-5 text-violet-400"></i>
+                            <span class="text-sm font-medium">github.com/samyak-pradhan</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto text-zinc-500 group-hover:text-violet-400 transition-colors"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl glass text-zinc-300 hover:text-white group">
+                            <i data-lucide="linkedin" class="w-5 h-5 text-violet-400"></i>
+                            <span class="text-sm font-medium">linkedin.com/in/samyak-pradhan</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto text-zinc-500 group-hover:text-violet-400 transition-colors"></i>
+                        </a>
+                        <a href="mailto:samyak.pradhan@example.com" class="flex items-center gap-3 p-3.5 rounded-xl glass text-zinc-300 hover:text-white group">
+                            <i data-lucide="mail" class="w-5 h-5 text-violet-400"></i>
+                            <span class="text-sm font-medium">samyak.pradhan@example.com</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto text-zinc-500 group-hover:text-violet-400 transition-colors"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl glass text-zinc-300 hover:text-white group">
+                            <i data-lucide="youtube" class="w-5 h-5 text-violet-400"></i>
+                            <span class="text-sm font-medium">YouTube / Instagram Motovlogs</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 ml-auto text-zinc-500 group-hover:text-violet-400 transition-colors"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" class="glass-static rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Your Name</label>
+                                <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Email Address</label>
+                                <input type="email" id="email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Subject</label>
+                            <input type="text" id="subject" required placeholder="Internship Opportunity / Project Collaboration" class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Message</label>
+                            <textarea id="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold text-sm shadow-lg shadow-violet-600/25 hover:shadow-violet-500/40 hover:scale-[1.01] active:scale-[0.98] transition-all cursor-pointer">
+                            Send Message
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- Confirmation Message (Hidden by default) -->
+                        <div id="formConfirmation" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold text-emerald-200">Message received (UI Demo)!</p>
+                                <p class="text-emerald-300/80 mt-0.5">Thanks for reaching out, <span id="confirmName" class="font-medium"></span>. I'll get back to you as soon as possible.</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-zinc-500">
+                © 2026 Samyak Pradhan. All rights reserved.
+            </p>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-zinc-500 hover:text-violet-400 transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-zinc-500 hover:text-violet-400 transition-colors">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-zinc-500 hover:text-violet-400 transition-colors">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="text-zinc-500 hover:text-violet-400 transition-colors">
+                    <i data-lucide="youtube" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Project Details Modal -->
+    <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="handleBackdropClick(event)">
+        <div class="modal-content glass-static rounded-2xl max-w-lg w-full p-6 sm:p-8 border border-violet-500/30 shadow-2xl shadow-violet-950/50 relative">
+            <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <span id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-violet-500/15 text-violet-300 border border-violet-500/30 mb-4"></span>
+            <h3 id="modalTitle" class="text-2xl font-bold text-white mb-3"></h3>
+            <p id="modalDesc" class="text-sm text-zinc-300 leading-relaxed mb-5"></p>
+            
+            <div class="mb-6">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2.5">Key Highlights</h4>
+                <ul id="modalHighlights" class="space-y-2 text-sm text-zinc-300"></ul>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Technologies / Focus</h4>
+                <div id="modalTags" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // 1. Navbar scroll styling
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('bg-dark-950/80', 'backdrop-blur-md', 'border-white/10', 'shadow-lg');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-dark-950/80', 'backdrop-blur-md', 'border-white/10', 'shadow-lg');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Accent Glow Intensity Toggle
+        const glowToggle = document.getElementById('glowToggle');
+        const glowLabel = document.getElementById('glowLabel');
+        const glowDot = document.getElementById('glowDot');
+        let intenseGlow = false;
+
+        glowToggle.addEventListener('click', () => {
+            intenseGlow = !intenseGlow;
+            document.body.classList.toggle('glow-intense', intenseGlow);
+            glowLabel.textContent = intenseGlow ? 'Electric Glow' : 'Subtle Glow';
+            glowDot.className = intenseGlow
+                ? 'w-2 h-2 rounded-full bg-fuchsia-400 shadow-[0_0_12px_#e879f9]'
+                : 'w-2 h-2 rounded-full bg-violet-500 shadow-[0_0_8px_#8b5cf6]';
+        });
+
+        // 4. Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 5. Interactive Skills Tabs
+        const skillTabs = document.querySelectorAll('.skill-tab');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        skillTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab styling
+                skillTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const selected = tab.getAttribute('data-tab');
+
+                skillCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (selected === 'all' || category === selected) {
+                        card.style.display = 'block';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(10px)';
+                        setTimeout(() => {
+                            card.style.transition = 'all 0.3s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 20);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 6. Project Details Modal Data & Logic
+        const projectData = {
+            moto: {
+                badge: 'Web App Prototype',
+                title: 'Motorcycle Specification & Fuel Calculator Web App',
+                desc: 'A sleek prototype web application designed for my GitHub portfolio that helps riders compare motorcycle specs and estimate trip fuel expenses dynamically.',
+                highlights: [
+                    'Built with clean, responsive layouts and smooth dark/light mode theming.',
+                    'Interactive fuel calculator to estimate distance, mileage, and fuel costs.',
+                    'Inspired by my passion for automotive tech and riding the Bajaj Pulsar NS400Z.'
+                ],
+                tags: ['HTML5', 'CSS3', 'JavaScript', 'Dark/Light Theme', 'GitHub']
+            },
+            aws: {
+                badge: 'Cloud Infrastructure',
+                title: 'AWS EC2 Static Web Hosting',
+                desc: 'Successfully provisioned and configured a live cloud server on Amazon Web Services to host a custom static HTML webpage.',
+                highlights: [
+                    'Launched and secured an AWS EC2 instance running Ubuntu Linux.',
+                    'Installed, configured, and managed the Apache2 web server via SSH.',
+                    'Configured security group inbound rules for HTTP traffic.'
+                ],
+                tags: ['AWS EC2', 'Ubuntu Linux', 'Apache2', 'SSH', 'HTML']
+            },
+            bi: {
+                badge: 'Analytics & BI Report',
+                title: 'Excel & Power BI Analytics Report',
+                desc: 'A comprehensive 7-page analytical summary report produced as the capstone deliverable for my 32.5-hour Excel & Power BI training course.',
+                highlights: [
+                    'Cleaned and transformed raw datasets using Power Query.',
+                    'Engineered custom KPI calculations with DAX and interactive Pivot Tables.',
+                    'Streamlined repetitive reporting tasks using Excel VBA macro automation.'
+                ],
+                tags: ['Power BI', 'Power Query', 'DAX', 'Excel', 'VBA Macros', 'Pivot Tables']
+            },
+            ebook: {
+                badge: 'In Progress • 40 Pages',
+                title: '"Money Guides So You Don\'t Dry Out Your Wallet"',
+                desc: 'Authoring and designing a practical, easy-to-read 40-page personal finance eBook built specifically for Indian college students and early-career freshers.',
+                highlights: [
+                    'Covers budgeting basics, avoiding common spending traps, and building saving habits.',
+                    'Tailored to real-world Indian student contexts and starter salaries.',
+                    'Focused on crisp layout design and actionable visual takeaways.'
+                ],
+                tags: ['Personal Finance', 'Authoring', 'eBook Design', 'Student Focus']
+            }
+        };
+
+        const modal = document.getElementById('projectModal');
+        function openProjectModal(key) {
+            const data = projectData[key];
+            if (!data) return;
+
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+
+            const highlightsEl = document.getElementById('modalHighlights');
+            highlightsEl.innerHTML = data.highlights.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mt-2 shrink-0"></span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            const tagsEl = document.getElementById('modalTags');
+            tagsEl.innerHTML = data.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-zinc-200">${tag}</span>
+            `).join('');
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target === modal) closeProjectModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) {
+                closeProjectModal();
+            }
+        });
+
+        // 7. Contact Form Interactive Confirmation
+        const contactForm = document.getElementById('contactForm');
+        const formConfirmation = document.getElementById('formConfirmation');
+        const confirmName = document.getElementById('confirmName');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userName = document.getElementById('name').value.trim();
+            confirmName.textContent = userName || 'friend';
+            formConfirmation.classList.remove('hidden');
+            contactForm.reset();
+
+            setTimeout(() => {
+                formConfirmation.classList.add('hidden');
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
